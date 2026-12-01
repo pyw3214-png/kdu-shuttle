@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>회원가입 - 경동대학교 셔틀버스</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: url("{{ url_for('static', filename='bg.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Malgun Gothic', sans-serif;
+        }
+        .register-card {
+            background: rgba(255, 255, 255, 0.92);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            width: 380px;
+            text-align: center;
+        }
+        .register-card h2 {
+            margin-bottom: 25px;
+            color: #1b365d;
+            font-size: 20pt;
+        }
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+            font-size: 10pt;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 10pt;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #28527a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 11pt;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background-color: #1b365d;
+        }
+        .links {
+            margin-top: 20px;
+            font-size: 9.5pt;
+        }
+        .links a {
+            color: #28527a;
+            text-decoration: none;
+        }
+        .links a:hover {
+            text-decoration: underline;
+        }
+        .flash-msg {
+            color: #d9534f;
+            font-size: 9pt;
+            margin-bottom: 15px;
+            list-style: none;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-card">
+        <h2>경동대 셔틀버스 회원가입</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <ul class="flash-msg">
+              {% for category, message in messages %}
+                <li>{{ message }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <div class="input-group">
+                <label>학번</label>
+                <input type="text" name="student_id" placeholder="학번을 입력하세요" required>
+            </div>
+            
+            <div class="input-group">
+                <label>이름</label>
+                <input type="text" name="name" placeholder="이름을 입력하세요" required>
+            </div>
+            
+            <div class="input-group">
+                <label>비밀번호</label>
+                <input type="password" name="password" placeholder="비밀번호를 입력하세요" required>
+            </div>
+            
+            <button type="submit" class="btn">가입하기</button>
+        </form>
+
+        <div class="links">
+            이미 계정이 있으신가요? <a href="{{ url_for('login') }}">로그인으로 돌아가기</a>
+        </div>
+    </div>
+
+</body>
+</html>
